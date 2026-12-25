@@ -1,0 +1,144 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[american]{babel}
+\usepackage{newtxtext}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype,enumitem}
+\setlength{\parindent}{1.5em}
+\setlength{\parskip}{0.35em}
+\setlist[enumerate]{leftmargin=*,itemsep=0.35em,topsep=0.3em}
+\newcommand{\secname}[2]{\section*{SEC. #1. #2.}}
+\newcommand{\sub}[2]{\par\noindent (#1) \textsc{#2}.---\ignorespaces}
+\newcommand{\lead}[1]{\textsc{#1}.---\ignorespaces}
+\newlist{paras}{enumerate}{3}
+\setlist[paras,1]{label=(\arabic*),leftmargin=2em,itemsep=0.3em,topsep=0.25em}
+\setlist[paras,2]{label=(\Alph*),leftmargin=2em,itemsep=0.2em,topsep=0.2em}
+\setlist[paras,3]{label=(\roman*),leftmargin=2em,itemsep=0.2em,topsep=0.2em}
+\begin{document}
+\begin{center}
+{\small DISCUSSION DRAFT 2 --- DECEMBER 25, 2026\\Not introduced; prepared for possible consideration in the 120th Congress.}\par\medskip
+\begin{tabular}{@{}l@{\qquad}r@{}}120th CONGRESS & \\1st Session & H. R. \rule{1in}{0.4pt}\end{tabular}
+\par\bigskip
+{\Large\bfseries A BILL}\par\medskip
+\end{center}
+To establish minimum interoperability requirements for electronic veterinary health information, provide for secure owner-directed access and transfer of such information by covered veterinary software developers and diagnostic laboratories, prohibit information blocking, and for other purposes.
+
+\emph{Be it enacted by the Senate and House of Representatives of the United States of America in Congress assembled,}
+
+\section*{SECTION 1. SHORT TITLE.}
+This Act may be cited as the ``Veterinary Clinical Health Access and Records Transfer Act'' or the ``Vet CHART Act''.
+
+\secname{2}{FINDINGS AND PURPOSE}
+\sub{a}{Findings} Congress finds the following:
+\begin{paras}
+\item Veterinary diagnostic laboratories and practice management software platforms operate in interstate commerce and maintain electronic clinical and diagnostic information concerning animals.
+\item The 21st Century Cures Act (Public Law 114--255) provides a model for standardized application programming interfaces and prohibitions on information blocking in human health care.
+\item Ordinary veterinary care is not subject to the human health information access framework established under the Health Insurance Portability and Accountability Act of 1996 and the 21st Century Cures Act. State laws governing veterinary records vary, and access to a copy of a record does not necessarily provide access to interoperable electronic data.
+\item Secure, standardized exchange of existing electronic veterinary records can support continuity of care, reduce avoidable duplicative testing, and promote competition among veterinary technology providers.
+\end{paras}
+\sub{b}{Purpose} The purpose of this Act is to facilitate timely, secure, owner-directed access to and transfer of existing electronic veterinary health information without unreasonable barriers or access fees, while preserving clinical judgment, confidentiality, and the ability of veterinary practices to choose their own recordkeeping systems.
+
+\secname{3}{DEFINITIONS}
+In this Act:
+\begin{paras}
+\item \lead{Animal owner} The term ``animal owner'' means an individual or legal entity entitled under applicable law to obtain the veterinary records of an animal, including an authorized custodian or representative acting within the scope of that authority. A current practice or laboratory record of the client relationship may be used as evidence of authority but is not conclusive in the event of a dispute.
+\item \lead{Authorized recipient} The term ``authorized recipient'' means a person or entity, including a veterinary practice, insurer, or software application provider, designated by an animal owner to receive specified electronic veterinary health information on that owner's behalf or at that owner's direction.
+\item \lead{Commercial veterinary reference laboratory} The term ``commercial veterinary reference laboratory'' means an entity engaged in or affecting interstate commerce that performs diagnostic testing on animal specimens submitted by veterinary practices and processes not fewer than 25,000 diagnostic test orders in the United States during the preceding calendar year.
+\item \lead{Commission} The term ``Commission'' means the Federal Trade Commission.
+\item \lead{Covered entity}
+\begin{paras}
+\item \lead{In general} The term ``covered entity'' means a commercial veterinary reference laboratory or veterinary practice management software developer.
+\item \lead{Clinical activities} A veterinary practice is not a covered entity solely by reason of providing clinical care or using veterinary software. A practice or its affiliate that separately performs a covered software or laboratory function is subject to this Act with respect to that function if the applicable threshold in paragraph (3) or (12) is met.
+\item \lead{Aggregation} For purposes of paragraphs (3), (8), and (12), entities under common control performing the same covered function shall be treated as a single entity; duplicate orders or practice locations shall not be counted more than once for that function. The Commission may clarify the counting methodology under section 6(a)(3).
+\end{paras}
+\item \lead{Electronic veterinary health information} The term ``electronic veterinary health information'' means the following clinical and diagnostic information concerning an identified animal, to the extent maintained electronically in the ordinary course of business and within the scope of an animal owner's lawful access:
+\begin{paras}
+\item Animal identifiers, species, breed, sex, and other recorded patient attributes necessary for accurate identification and interpretation of clinical data.
+\item Laboratory orders and results, including recorded values, units, applicable reference intervals, specimen types, collection and result dates, test or assay identifiers, flags, result status, and corrections.
+\item Vaccination records, including recorded product names, manufacturers, lot numbers, administration dates, and due dates.
+\item Active and historical prescribed medications, including recorded strength, dosage instructions, route, and prescription or dispensing dates, and documented allergies and adverse reactions.
+\item Diagnostic imaging reports, clinical pathology reports, and other clinical visit summaries and problem lists.
+\item Recorded provenance, source identifiers, and timestamps necessary to interpret the information described in subparagraphs (A) through (E).
+\end{paras}
+\item \lead{Information blocking} The term ``information blocking'' means an act or omission by a covered entity that the entity knows or reasonably should know is likely to interfere with, prevent, or materially discourage lawful owner-directed access, exchange, or export of electronic veterinary health information, except as required by law or permitted under section 5(d).
+\item \lead{Large covered entity} The term ``large covered entity'' means a commercial veterinary reference laboratory processing not fewer than 250,000 diagnostic test orders in the United States during the preceding calendar year, or a veterinary practice management software developer whose software is used at not fewer than 500 veterinary practice locations in the United States during that year.
+\item \lead{National Coordinator} The term ``National Coordinator'' means the National Coordinator for Health Information Technology appointed under section 3001 of the Public Health Service Act (42 U.S.C. 300jj--11).
+\item \lead{State} The term ``State'' means each of the several States, the District of Columbia, the Commonwealth of Puerto Rico, and any other territory or possession of the United States.
+\item \lead{Veterinary practice} The term ``veterinary practice'' means a State-licensed veterinarian or a veterinary clinic, animal hospital, veterinary teaching hospital, or mobile veterinary service providing clinical care under applicable law.
+\item \lead{Veterinary practice management software developer} The term ``veterinary practice management software developer'' means a commercial entity engaged in or affecting interstate commerce that develops, licenses, hosts, or commercially distributes veterinary practice management or electronic medical record software used at more than 50 veterinary practice locations in the United States during the preceding calendar year.
+\item \lead{Without special effort} The term ``without special effort'' means access, exchange, or export through a publicly documented, standardized application programming interface using open authentication and authorization protocols without requiring proprietary client software, custom bilateral integration, routine manual intervention for each retrieval, or unreasonable administrative steps.
+\end{paras}
+
+\secname{4}{VETERINARY HEALTH DATA INTEROPERABILITY STANDARDS}
+\sub{a}{Establishment of standards} Not later than 12 months after enactment, the Secretary of Health and Human Services, acting through the National Coordinator and in consultation with the Director of the National Institute of Standards and Technology, the Secretary of Agriculture, and the Commission, shall establish by rule, following public notice and opportunity for comment under section 553 of title 5, United States Code, and publish on a publicly accessible Federal website---
+\begin{paras}
+\item a Veterinary Core Data Set specifying minimum data elements, terminology, metadata, and representation requirements for information described in section 3(6); and
+\item a Veterinary FHIR API Profile, an open, versioned specification for secure, read-only, owner-directed application programming interface access, including requirements for identification, authorization, discovery, export, and conformance.
+\end{paras}
+\sub{b}{Standards development and equivalence}
+\begin{paras}
+\item \lead{Reuse} The Secretary shall prioritize existing voluntary consensus standards, including Health Level Seven International Fast Healthcare Interoperability Resources (FHIR), applicable elements of the United States Core Data for Interoperability, open authorization protocols, and veterinary terminology and laboratory messaging standards.
+\item \lead{Consultation} In developing the standards the Secretary shall seek input from animal owners, veterinarians, small and large practices, laboratories, software developers, veterinary informatics specialists, animal welfare organizations, agricultural stakeholders, and privacy and security experts.
+\item \lead{Equivalent standards} The Secretary may recognize successor or equivalent open standards by public rule if they satisfy section 5 and permit exchange with the adopted profile without proprietary client software or custom bilateral integration. The Secretary shall publish the basis for recognition and applicable versions.
+\item \lead{Implementation resources} The Secretary shall make publicly available implementation guidance, example records containing no actual client data, and practical conformance testing resources. The standards shall preserve source values and units, distinguish missing information from negative findings, and provide for correction and provenance of results. No license charge shall be required merely to access the Federal profile or core data specification.
+\end{paras}
+\sub{c}{Periodic review} Not less frequently than once every 3 years following initial adoption, the Secretary shall review the standards in consultation with the agencies and stakeholders described in subsections (a) and (b). Material revisions shall be adopted through notice and comment and shall provide a reasonable transition period of not less than 12 months, except that a shorter period may be established for urgent security corrections upon a published finding of necessity.
+\sub{d}{Resources} The agencies shall use existing administrative structures and available appropriations. Nothing in this Act establishes a new Federal agency, mandatory Federal certification bureau, or mandatory Federal software testing fee program.
+
+\secname{5}{OWNER-DIRECTED API ACCESS AND PROHIBITION ON INFORMATION BLOCKING}
+\sub{a}{Access requirement}
+\begin{paras}
+\item \lead{In general} Beginning on the applicable date under section 7(b), each covered entity shall provide or enable a publicly documented, secure, read-only application programming interface conforming to the standards adopted under section 4 through which an animal owner or authorized recipient may access and export electronic veterinary health information without special effort.
+\item \lead{Records and formats} Structured source information within section 3(6) shall be available in a machine-readable form, preserving source values and recorded context. Existing electronic reports within section 3(6) that are not maintained as structured data shall be available as electronic documents or secure downloadable attachments, with available metadata. A covered entity need not reconstruct unavailable data, perform retrospective manual transcription, or generate a new clinical interpretation. An entity may not substitute an unstructured report for structured data it maintains.
+\item \lead{Deployment} A covered software developer shall make the compliant access capability available in supported hosted and locally installed products, including reasonable documentation and a means for practices to enable it without purchasing an unrelated product. A developer need not operate an independent central repository of clinical records. A laboratory may rely on verified identity and authorization information supplied by an ordering practice or a conforming intermediary, and may fulfill its obligation through such an intermediary if equivalent timely access is actually available. A covered entity remains responsible for its own obligations under this Act.
+\item \lead{Timing and availability} Existing information shall be made available without unreasonable delay after it is recorded and, for laboratory results, finalized, subject to subsection (d). The Secretary shall specify reasonable availability, response, and correction requirements under section 4, including procedures for records that cannot immediately be matched to a verified animal owner.
+\end{paras}
+\sub{b}{Prohibition on access fees}
+\begin{paras}
+\item \lead{In general} A covered entity may not charge an animal owner, a veterinary practice acting for an animal owner, or an authorized recipient a fee specifically for standard access, application registration, authentication, or export required under subsection (a), or condition such access on the purchase of a premium portal or unrelated service.
+\item \lead{Other fees} Nothing in paragraph (1) prohibits ordinary fees for veterinary software subscriptions, diagnostic testing, veterinary care, or genuinely optional custom integrations beyond subsection (a), provided such charges are not used to circumvent paragraph (1).
+\end{paras}
+\sub{c}{Information blocking prohibited} A covered entity shall not engage in information blocking, including through contractual restrictions, deliberate degradation of access, unreasonable application registration or rate limits, proprietary formats substituted for maintained structured data, avoidable disabling of access capabilities, or conditioning access on unrelated purchases. A covered entity may not knowingly reorganize its business or alter record formats for the purpose of evading this Act.
+\sub{d}{Permissible exceptions} A limitation imposed by a covered entity shall not constitute a violation of this section to the extent that the entity documents that the limitation is reasonable, necessary, nondiscriminatory, and narrowly tailored to one of the following purposes:
+\begin{paras}
+\item \lead{Security and legal authority} Protecting confidentiality, integrity, or availability of systems; preventing fraud or unauthorized disclosure; or resolving a reasonable dispute concerning identity, animal identification, or legal authority.
+\item \lead{Legal requirements and clinical review} Complying with applicable law requiring a restriction on disclosure; or honoring a case-specific request of the ordering veterinarian for a temporary clinical review hold on a particular finalized result, when necessary to communicate a critical or sensitive finding. A discretionary hold shall terminate upon communication or release by the ordering veterinarian, or 72 hours after finalization, whichever is earlier. A discretionary hold shall not prevent disclosure to a verified treating veterinarian designated by the animal owner when needed for urgent care. Nothing in this paragraph authorizes delay contrary to other applicable law or displaces existing critical-result notification duties.
+\item \lead{Temporary infeasibility} Addressing necessary maintenance, technical outages, or a demonstrated temporary technical impediment beyond the reasonable control of the entity. The entity shall use reasonable efforts to restore access promptly and provide an available alternative means of access when feasible.
+\item \lead{Notice} Except where prohibited by law or where notice would create a material security or privacy risk, the covered entity shall promptly communicate the reason for a limitation and, if known, its expected duration and available alternative means of obtaining the information. The entity shall maintain records sufficient to substantiate reliance on an exception.
+\end{paras}
+\sub{e}{Authorization and safeguards}
+\begin{paras}
+\item A covered entity shall implement reasonable identity and animal matching procedures, authenticated and scoped owner authorization, reasonable security safeguards, encryption in transit, access logging, and a mechanism by which an owner may revoke ongoing third-party access. Authorization for access to one animal shall not automatically confer access to other animals or unrelated client information.
+\item Before authorizing ongoing third-party access, an animal owner shall be informed of the recipient, scope, and duration of the authorization, and shall be able to make an affirmative choice. The owner shall be informed that revocation prevents future access but does not by itself retrieve copies previously disclosed. A covered entity shall not use authorization as a pretext for blocking access by competing applications.
+\item This Act does not authorize disclosure of unrelated personal, financial, or confidential third-party information, nor does it confer ownership of original veterinary records or authorize a recipient's independent use or redisclosure contrary to applicable law. Nothing in this Act limits otherwise applicable consumer protection or privacy laws.
+\end{paras}
+\sub{f}{Veterinary practices and records} Nothing in this Act requires a veterinary practice, solely in its capacity as a provider of clinical care, to develop or operate an application programming interface, adopt electronic recordkeeping, discontinue paper records, or purchase new technology. Nothing in this Act requires a covered entity to create a clinical record that does not exist or to retain records beyond otherwise applicable legal or contractual obligations, except that an entity shall not destroy records for the purpose of circumventing this Act. This subsection does not diminish any existing legal duty of a practice to release records.
+
+\secname{6}{ENFORCEMENT AND SAFE HARBOR}
+\sub{a}{Enforcement by the Federal Trade Commission}
+\begin{paras}
+\item \lead{Unfair or deceptive acts or practices} A violation of section 5 or a regulation issued under this Act implementing section 5 shall be treated as a violation of a rule defining an unfair or deceptive act or practice prescribed under section 18(a)(1)(B) of the Federal Trade Commission Act (15 U.S.C. 57a(a)(1)(B)).
+\item \lead{Powers} The Commission shall enforce this Act in the same manner, by the same means, and with the same jurisdiction, powers, and duties as though all applicable terms and provisions of the Federal Trade Commission Act (15 U.S.C. 41 et seq.) were incorporated into this Act. A covered entity violating section 5 shall be subject to the applicable penalties and remedies and entitled to the applicable privileges and immunities provided under that Act.
+\item \lead{Limited rulemaking and complaints} The Commission may issue regulations under section 553 of title 5, United States Code, to clarify coverage thresholds, permissible exceptions, and anti-evasion and fee practices, in consultation with the National Coordinator. The Commission shall provide a publicly accessible mechanism for submitting complaints concerning section 5 and coordinate technical matters with the Secretary of Health and Human Services.
+\end{paras}
+\sub{b}{State attorneys general}
+\begin{paras}
+\item \lead{Civil actions} If the attorney general of a State has reason to believe that the interests of residents of that State have been or are threatened or adversely affected by a violation of section 5, the State may bring a civil action as parens patriae in an appropriate United States district court to enjoin the violation, enforce compliance, or obtain civil penalties subject to the same substantive conditions and limits applicable to the Commission under subsection (a).
+\item \lead{Notice and intervention} Before filing an action, the attorney general shall provide written notice and a copy of the complaint to the Commission, except that if prior notice is not feasible the attorney general shall provide notice immediately upon filing. The Commission may intervene, be heard on all matters, and appeal.
+\item \lead{Pending Federal actions} During the pendency of a Commission action or administrative proceeding for a violation of this Act, a State attorney general may not bring an action under this subsection against the same defendant for the same violation alleged by the Commission.
+\end{paras}
+\sub{c}{Technical safe harbor} A covered entity that demonstrates actual, continuing conformity with the applicable standards adopted under section 4, including successful authorized retrieval and export, shall have a rebuttable presumption of compliance with the technical requirements of section 5(a). This presumption does not extend to fees, information blocking, unauthorized disclosures, or other independent requirements of section 5.
+\sub{d}{No private right of action} Nothing in this Act creates a private right of action or limits any otherwise available right or remedy under other law.
+
+\secname{7}{RELATION TO OTHER LAW AND EFFECTIVE DATES}
+\sub{a}{Other law} Nothing in this Act shall be construed to supersede State or Federal requirements governing veterinary licensure, clinical judgment, the veterinarian-client-patient relationship, record ownership or retention, mandatory reporting, or confidentiality and lawful authority to obtain records. A State law permitting (but not requiring) an access fee or a restriction on the technical means of exchange does not excuse a covered entity from complying with section 5. State laws providing greater lawful access or stronger privacy protections are preserved except to the extent that simultaneous compliance with an express requirement of this Act is impossible. Nothing in this Act authorizes disclosure prohibited by applicable law.
+\sub{b}{Effective dates}
+\begin{paras}
+\item \lead{Standards} Section 4 takes effect on enactment.
+\item \lead{Large covered entities} Sections 5 and 6 apply to large covered entities on the later of 24 months after enactment or 12 months after publication of the initial final standards under section 4(a).
+\item \lead{Other covered entities} Sections 5 and 6 apply to other covered entities on the later of 36 months after enactment or 24 months after publication of those standards.
+\item \lead{Newly covered entities} An entity first meeting an applicable coverage threshold after its compliance date under paragraph (2) or (3) shall comply not later than 12 months after the end of the calendar year in which it first met that threshold. An already covered entity remains subject to its existing obligations during any transition to a different size category. The Commission shall clarify orderly transitions by rule, including treatment of temporary fluctuations in volume.
+\item \lead{Preparatory actions} Notwithstanding paragraphs (2) and (3), the Commission may issue implementing regulations and prepare its complaint mechanism before the applicable compliance dates.
+\end{paras}
+\sub{c}{Severability} If any provision of this Act or its application is held invalid, the remainder of this Act and its application to other persons or circumstances shall not be affected.
+\end{document}

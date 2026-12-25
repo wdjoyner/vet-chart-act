@@ -1,0 +1,64 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[american]{babel}
+\usepackage{newtxtext}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype,enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5em}
+\setlist{leftmargin=*,itemsep=0.25em,topsep=0.25em}
+\title{\bfseries The Vet CHART Act\\[0.3em]\large Veterinary Clinical Health Access and Records Transfer Act\\[0.4em]\normalsize Legislative Concept Memorandum}
+\author{Discussion draft 2 --- for stakeholder and congressional staff review}
+\date{December 25, 2026}
+\begin{document}
+\maketitle
+\vspace{-1.5em}
+\section{Problem and proposed solution}
+A pet owner whose animal requires specialist or emergency care may have to collect laboratory results from several practice portals, emailed PDF files, and diagnostic laboratories. Even when the owner can obtain copies, a new veterinarian or owner-authorized application may be unable to import the results without manual transcription. This can make longitudinal comparisons difficult and can contribute to delays or repeated testing.
+
+State law already provides record access rights in many circumstances. For example, Maryland's recordkeeping regulation recognizes practice ownership of records while requiring release of a companion animal's written record upon an owner's request, subject to reasonable copying costs.\footnote{\href{https://regs.maryland.gov/us/md/exec/comar/15.14.01.10}{COMAR 15.14.01.10(F)--(G)}.} A right to a copy, however, is not necessarily a right to interoperable electronic data.
+
+The proposed \textbf{Vet CHART Act} would establish a minimum national standard for secure, owner-directed electronic access and transfer. Its focus is on the commercial infrastructure that holds or processes existing records: veterinary practice management software developers and commercial diagnostic reference laboratories. It would not require small or large veterinary practices, solely as clinical providers, to buy software, digitize paper charts, or build application programming interfaces (APIs).
+
+The human health care precedent is the 21st Century Cures Act of 2016 and its implementing rules for certified health IT and information blocking.\footnote{\href{https://uscode.house.gov/us/usc/t42/s300jj-52/}{42 U.S.C. 300jj--52}; \href{https://healthit.gov/regulations/cures-act-final-rule/}{ASTP/ONC, Cures Act Final Rule}.} This is a useful model rather than a claim that interoperability has been solved in human medicine. Ordinary veterinary records do not fall within that human health access framework. The proposal adapts its technical and competition principles rather than importing HIPAA or the entire human health IT certification program.
+
+\section{What owners and veterinarians would gain}
+A typical use case is an animal receiving regular blood tests from a primary care practice and a specialist. The owner could authorize a new treating veterinarian or a personal record application to retrieve the available results in a common machine-readable format, including the laboratory's original units, reference intervals, specimen dates, and any corrected results. Existing report documents within the statutory scope would also be downloadable; laboratories would not be required to manually reconstruct historical structured information that does not exist.
+
+The system would be read-only. Authorization would be limited to the selected animal and permitted information, and an owner could revoke ongoing access. The original record would remain with its lawful custodian. The Act would not authorize software to alter a veterinarian's diagnosis, generate a prescription, or replace clinical judgment.
+
+\section{Section-by-section outline}
+\textbf{Section 1. Short title.} Veterinary Clinical Health Access and Records Transfer Act, or Vet CHART Act.
+
+\textbf{Section 2. Findings and purpose.} Establish a federal interoperability floor for commercial veterinary technology in interstate commerce, supporting continuity of care and consumer choice without unreasonable access barriers.
+
+\textbf{Section 3. Definitions and coverage.} Cover commercial reference laboratories processing at least 25,000 diagnostic orders annually and commercial veterinary software developers serving more than 50 US practice locations. Large entities are those processing at least 250,000 orders or serving at least 500 locations, respectively. Aggregate entities under common control to discourage artificial fragmentation. Clinical practices remain exempt in their clinical capacity, including those with corporate ownership, but a separate covered software or laboratory function is not exempt simply because it is affiliated with a practice. These numerical thresholds are provisional policy choices, not market-tested estimates.
+
+Covered information includes existing electronic patient identifiers, laboratory results and metadata, vaccination and medication histories, allergies, imaging and pathology reports, clinical visit summaries, problem lists, and provenance. The first phase does not require a comprehensive archive of original diagnostic images, billing records, or all narrative notes.
+
+\textbf{Section 4. Technical standards.} Direct the Secretary of Health and Human Services, acting through the National Coordinator for Health Information Technology, to establish a Veterinary Core Data Set and a Veterinary FHIR API Profile by rule within 12 months. Consult NIST, USDA, the FTC, clinicians, owners, laboratories, technology providers, and security specialists. Reuse existing open consensus specifications and publish implementation examples and conformance resources. Permit interoperable equivalent standards through a public recognition process, and review the standards every three years.
+
+Veterinary terminology is not simply human terminology with different labels. HL7 already provides a FHIR animal-patient extension; the USDA National Animal Health Laboratory Network uses standardized laboratory messaging and terminology, including LOINC and SNOMED codes. VetSCT extends SNOMED CT with veterinary concepts. These are starting points, subject to appropriate licensing, not a finished consumer-facing veterinary standard.\footnote{\href{https://hl7.org/fhir/extensions/StructureDefinition-patient-animal.html}{HL7, Patient Animal extension}; \href{https://www.aphis.usda.gov/web/labs/nahln/activities/nahln-information-technology-system}{USDA APHIS, NAHLN Information Technology System}; \href{https://vtsl.vetmed.vt.edu/extension/}{Virginia Tech, Veterinary Extension of SNOMED CT (VetSCT)}.}
+
+\textbf{Section 5. Access and information blocking.} Require documented, secure, read-only APIs, with structured export of available data and electronic attachments for covered report documents. Prohibit separate standard-access fees and contractual or technical barriers. A software subscription or diagnostic test may still carry its ordinary charge. Support both hosted and locally installed products, and allow laboratories to rely on verified authorization transmitted by practices or interoperable intermediaries. Provide narrowly tailored exceptions for security, disputes over legal authority, temporary technical failures, mandatory legal restrictions, and case-specific clinical review. A discretionary review hold ends upon communication or release, or after 72 hours at most, and cannot block an authorized treating veterinarian's urgent access. Require safeguards, scoped and revocable authorization, and a notice of access limitations when safe and lawful.
+
+\textbf{Section 6. Enforcement.} Use the FTC and state attorneys general rather than a new agency. Treat violations as violations of an FTC trade regulation rule under section 18(a)(1)(B) of the FTC Act. Existing remedies and civil penalty conditions would apply, including the knowledge requirement for penalties under section 5(m)(1)(A).\footnote{\href{https://uscode.house.gov/us/usc/t15/s45/}{15 U.S.C. 45(m)(1)(A)}; \href{https://www.ftc.gov/about-ftc/mission/enforcement-authority}{FTC, Overview of Investigative, Law Enforcement, and Rulemaking Authority}.} A public complaint channel and a rebuttable technical safe harbor based on actual conformance would support enforcement. No new private right of action is created; existing remedies remain available.
+
+\textbf{Section 7. State law and implementation.} Preserve veterinary licensing, clinical judgment, record ownership and retention, lawful confidentiality restrictions, and mandatory reporting. A permissive state rule does not excuse a covered vendor's federal access or fee obligation. The proposal anticipates standards at 12 months, large-entity compliance at 24 months, and other covered-entity compliance at 36 months after enactment, with corresponding minimum lead times after final standards if rulemaking is delayed. Newly covered entities receive a transition period.
+
+\section{Policy merits and matters for consultation}
+The legislation could improve continuity of care, consumer access, and competition, and reduce manual transcription. Reusing federal agencies and existing standards may limit administrative cost; it does not eliminate costs of rulemaking, testing, technical implementation, or enforcement. No Congressional Budget Office estimate or quantified savings analysis has been obtained. Bipartisan appeal and industry support are possible, not established.
+
+Before introduction, consultation should address the following questions:
+\begin{itemize}
+\item \textbf{Market coverage.} Obtain data on practice locations, laboratory order volumes, ownership concentration, and independent suppliers to test the proposed thresholds and transition periods. Clarify the count of locations and test orders and the effect of nonprofit, university, or government laboratory participation.
+\item \textbf{Authorization and state law.} Review state confidentiality and record-access laws and practical handling of joint ownership, animal adoption, disputed custody, rescues, and livestock herds. Determine how an ordering practice can establish authority once rather than approve each retrieval. Preserve clinical practices' existing release duties.
+\item \textbf{Privacy and security.} Owner contact information, business details, and animal records can reveal sensitive facts. Review downstream use by apps and insurers, including onward disclosure, commercial use, and deletion, under applicable law. The current proposal regulates covered vendors' access pathways; it does not create a comprehensive downstream privacy regime. Consider whether additional, narrowly tailored recipient obligations are justified.
+\item \textbf{Clinical timing.} Seek veterinary and owner input on whether a discretionary 72-hour ceiling is necessary or should be shortened or removed. The proposed urgent-transfer exception should be tested in realistic emergency workflows.
+\item \textbf{Technical feasibility.} Pilot species-specific reference ranges, source units, corrections, data matching, and document attachments using both hosted and locally installed products. Review terminology licensing and determine whether to extend coverage to original diagnostic images or group-level livestock records later.
+\item \textbf{Implementation and costs.} Estimate agency and industry expenditures, identify appropriations needs, and test realistic rulemaking and compliance schedules. Examine how to support existing installations without requiring clinics to buy new software or exposing records unlawfully.
+\end{itemize}
+\section{Status and next steps}
+This is a discussion proposal, not an introduced bill or legal opinion. The accompanying seven-section draft is intended for review by veterinary stakeholders, interoperability engineers, privacy specialists, and congressional legislative counsel. The proposed 120th Congress header anticipates a possible 2027 introduction; no sponsor, bill number, or committee referral is claimed. Counsel should review statutory authority, jurisdiction, remedies, preemption, and the eventual introduction format. Energy and Commerce and Agriculture are plausible House committees to consult, but formal referral is determined under House procedures.
+\end{document}
