@@ -4,7 +4,7 @@
 
 A public discussion draft of proposed United States federal legislation to improve secure, owner-directed access to electronic veterinary clinical records for companion animals.
 
-**Status:** Draft 3 (December 25, 2026). This is a citizen-led legislative proposal, not an introduced bill or enacted law. The draft is intended for independent review, stakeholder consultation, and possible consideration in the 120th Congress.
+**Status:** Draft 4 (December 26, 2026). This is a citizen-led legislative proposal, not an introduced bill or enacted law. The draft is intended for independent review, stakeholder consultation, and possible consideration in the 120th Congress.
 
 ## Why this proposal?
 
@@ -19,32 +19,23 @@ The Vet CHART Act proposes a limited federal interoperability baseline for the c
 - Enable machine-readable access to structured records, including laboratory results with units, reference intervals and provenance; medication and vaccination records; clinical summaries; and other defined information. Provide downloadable documents where structured data are unavailable.
 - Limit the first phase to dogs, cats, and other animals kept primarily for companionship. Livestock, research animals, and official, regulatory, or forensic testing are excluded; coverage may later be extended by rule.
 - Prohibit information blocking and fees solely for standard electronic access, with exceptions for security, disputes over authority, legal restrictions and investigations, a time-limited clinical review hold, payment holds where State law expressly permits them, and temporary outages.
-- Protect veterinary practices from mandates to build APIs, purchase new software, convert paper records, or open locally installed systems to the network. Practices have one narrow duty, enforceable without penalties: not to instruct a vendor to switch off required access.
-- Direct the National Coordinator for Health Information Technology, in consultation with NIST, USDA, and the FTC, to adopt a core data set, an API profile, and an identity and authorization framework from existing open standards, and to publish a free conformance test suite.
-- Provide FTC and state attorney general enforcement without creating a new federal agency or a private right of action. Government and academic laboratories are outside the bill.
+- Protect veterinary practices from mandates to build APIs, purchase new software, convert paper records, or open locally installed systems to the network. Practices have narrow, penalty-free duties not to instruct a vendor to switch off required access and, if an existing legal duty to release records applies, to furnish an available local export on request, at no more than reasonable direct cost or any lower applicable State copying limit.
+- Direct the National Coordinator for Health Information Technology, in consultation with NIST, USDA, and the FTC, to adopt a core data set, an API profile, and an identity and authorization framework from existing open standards (including secure owner-claim mechanisms for unmatched laboratory orders), and to publish a free conformance test suite.
+- Provide FTC and state attorney general enforcement without creating a new federal agency or a private right of action. Narrow jurisdictional provisions address private nonprofit practices and recipients and recipient misrepresentation by insurers. Government and academic laboratories remain outside the covered-entity definition.
 
 The draft uses provisional size thresholds and phased implementation: standards at 24 months, large covered entities at 36 months, and other covered entities at 48 months, subject to minimum implementation periods after standards are finalized.
 
-## What changed in Draft 3
+## Revision history
 
-Draft 3 responds to an independent referee review of Draft 2. In brief:
-
-- **Scope** narrowed to companion animals, with official and forensic testing excluded.
-- **Federal right of access** stated expressly, so laboratory and vendor duties no longer depend on State rules written for veterinarians.
-- **Who must act** clarified for hosted and locally installed products, with a narrow noninterference duty for practices.
-- **Identity and matching** given a federal framework, a good-faith reliance protection, and a fallback for laboratory results that cannot be matched to an owner.
-- **Coverage and enforcement** aligned: nonprofit academic and government laboratories excluded; the safe harbor tied to a published test suite.
-- **Exceptions** added for investigations and State-permitted payment holds; notice made a separate duty.
-- **Schedule** lengthened (standards 12 to 24 months; compliance 24/36 to 36/48 months), with a report to Congress on delay and an authorization of appropriations.
-
-The memorandum's "Changes in Draft 3" section gives more detail and identifies the changes that are open policy choices.
+See [CHANGELOG.md](CHANGELOG.md) for changes by draft, referee recommendations, responses, and unresolved policy questions. The current memorandum is self-contained for readers who have not seen previous drafts.
 
 ## Documents
 
 | Document | Editable source | Description |
 | --- | --- | --- |
-| Legislative concept memorandum | [vet-chart-memo.tex](vet-chart-memo.tex) | Policy rationale, section-by-section outline, changes in Draft 3, references, and questions for reviewers |
+| Legislative concept memorandum | [vet-chart-memo.tex](vet-chart-memo.tex) | Policy rationale, section-by-section outline, references, and questions for reviewers |
 | Proposed federal legislation | [vet-chart-bill.tex](vet-chart-bill.tex) | Seven-section discussion draft in legislative form |
+| Revision history | [CHANGELOG.md](CHANGELOG.md) | Draft history and referee responses |
 
 The LaTeX sources are the authoritative editable versions. PDFs can be generated using the instructions below.
 
@@ -66,9 +57,9 @@ This produces `vet-chart-memo.pdf` and `vet-chart-bill.pdf`.
 Feedback is particularly welcome from veterinarians, veterinary informatics specialists, animal owners, practice-management software developers, diagnostic laboratories, privacy and security specialists, and legislative counsel.
 
 1. **Clinical workflows:** Would the clinical review hold (released by the ordering veterinarian, or after 72 hours at most) and the urgent-care carve-out work in practice? Which result categories should be eligible for advance holds?
-2. **Practice duties:** Is the noninterference duty, with a 30-day cure period and no penalties, workable for practices? Is the export function for locally installed products useful?
+2. **Practice duties:** Are the limited noninterference and local-export duties, regulator-initiated 30-day cure period, copying fee ceiling, and absence of civil penalties workable for practices?
 3. **Technical feasibility:** Can existing veterinary vocabularies and HL7 FHIR profiles support the proposed minimum dataset, including owner and animal matching and provenance?
-4. **Legal design:** Is the express federal right to a copy, and its limited displacement of State law and contract terms, sound? Is the National Coordinator the right agency?
+4. **Legal design:** Is the express federal right to a copy, and its limited displacement of State law and contract terms, sound? Is the National Coordinator the right agency? Are the narrow nonprofit and insurance jurisdiction provisions appropriate, and how should public teaching hospitals be treated?
 5. **Costs and scope:** Are the thresholds and the 24/36/48-month schedule realistic? Does excluding government and academic laboratories leave a material gap? What evidence is available on costs and on duplicative testing?
 6. **Privacy:** Are identity verification, 12-month renewable authorization, revocation, and the limits on recipients adequate, particularly for insurers and applications?
 
@@ -85,7 +76,7 @@ These resources inform the proposal; their inclusion does not imply endorsement 
 
 ## Draft history and acknowledgments
 
-The initial concept and legislative text were developed with assistance from Neon. Draft 2 was reviewed and revised with ChatGPT under the direction of David Joyner, including revisions to record formats, clinical review holds, security, enforcement, and implementation. Draft 3 was refereed and revised with Claude, including changes to scope, the right of access, identity verification, practice duties, enforcement, and the implementation schedule. The materials are working drafts and require independent human expert review. No congressional sponsorship or organizational endorsement is claimed.
+The initial concept and legislative text were developed with assistance from Neon. Draft 2 was reviewed and revised with ChatGPT under the direction of David Joyner, including revisions to record formats, clinical review holds, security, enforcement, and implementation. Draft 3 was refereed and revised with Claude, including changes to scope, the right of access, identity verification, practice duties, enforcement, and the implementation schedule. Draft 4 incorporates Neon's review of Draft 3, with further refinements by ChatGPT. The materials are working drafts and require independent human expert review. No congressional sponsorship or organizational endorsement is claimed.
 
 ## License
 
