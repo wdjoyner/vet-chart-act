@@ -4,6 +4,8 @@
 \usepackage{newtxtext}
 \usepackage[margin=1in]{geometry}
 \usepackage{microtype,enumitem}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc}
 \usepackage[hidelinks]{hyperref}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0.5em}
@@ -59,6 +61,156 @@ A practice's narrow duties are enforceable only by a federal court injunction, a
 
 \textbf{Section 7. State law and implementation.} Preserve veterinary licensing, clinical judgment, record ownership and retention, mandatory reporting, and confidentiality as to third parties. The federal right to a copy applies notwithstanding State law or contract terms that would stop a covered vendor from furnishing an owner's own animal's information. The proposal anticipates standards at 24 months, large-entity compliance at 36 months, and other covered-entity compliance at 48 months after enactment, with minimum lead times of 12 and 24 months after final standards. Entities that later cross a threshold receive a transition period, and coverage lapses after two consecutive years below threshold. Practice, intermediary, and recipient duties attach when the relevant covered entity's interface or export obligation takes effect, even if the practice, intermediary, or recipient is not itself a covered entity.
 
+Figure~\ref{fig:governance} summarizes which bodies would carry out each part of the Act.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  root/.style={
+    draw=black!80, fill=black!8, rounded corners=2pt, thick,
+    font=\footnotesize\bfseries, align=center, inner sep=4pt, text width=3.1cm
+  },
+  colhdr/.style={font=\scriptsize\scshape, text=black!75, align=left},
+  pillar/.style={
+    draw=black!65, fill=black!3, rounded corners=2pt, semithick,
+    font=\footnotesize, align=left, inner sep=4pt, text width=2.8cm
+  },
+  agency/.style={
+    draw=black!55, fill=white, rounded corners=2pt,
+    font=\footnotesize, align=left, inner sep=4pt, text width=5.6cm
+  },
+  oversight/.style={
+    draw=black!40, fill=black!2, rounded corners=2pt,
+    font=\footnotesize, align=left, inner sep=4pt, text width=5.2cm
+  },
+  tree/.style={draw=black!65, semithick},
+  link/.style={draw=black!55, -{Stealth[length=4pt,width=3.5pt]}}
+]
+
+% Column 2: Implementing and consulted bodies
+\node[agency] (onc) at (0,0) {%
+  \textbf{HHS / ASTP--ONC} \textit{(Lead)}\\
+  Core Data Set, API Profile, identity framework with laboratory matching rules, free test suite (24~mo); delay reports to five committees (Sec.~4(d)).%
+};
+
+\node[agency, below=0.30cm of onc] (nist) {%
+  \textbf{Commerce / NIST} \textit{(Consultant)}\\
+  Consults with HHS/ONC on open API, security, and identity specifications.%
+};
+
+\node[agency, below=0.30cm of nist] (usda) {%
+  \textbf{USDA} \textit{(Consult \& Concur)}\\
+  Consults on standards; must concur to extend scope beyond companion animals.%
+};
+
+\node[agency, below=0.60cm of usda] (ftc) {%
+  \textbf{Federal Trade Commission} \textit{(Lead)}\\
+  Enforces Sec.~5 as an FTC rule violation; sole enforcer for governmental practices; complaint portal; threshold and exception rules; consulted on standards.%
+};
+
+\node[agency, below=0.45cm of ftc] (ag) {%
+  \textbf{State Attorneys General} \textit{(Parallel)}\\
+  \textit{Parens patriae} actions in federal court (Sec.~6(b)); notify FTC, which may intervene; barred during and after an FTC action for the same violation.%
+};
+
+\node[agency, below=0.60cm of ag] (boards) {%
+  \textbf{State Veterinary Licensing Boards}\\
+  Consulted in rulemaking; licensure, clinical judgment, VCPR, and record ownership preserved.%
+};
+
+% Column 3: Typical congressional oversight / jurisdictional anchor
+\node[oversight, right=0.55cm of onc] (ov_onc) {%
+  \textbf{Auth.:} House Energy \& Commerce; Senate HELP\\
+  \textbf{Approp.:} Labor--HHS%
+};
+
+\node[oversight, right=0.55cm of nist] (ov_nist) {%
+  \textbf{Auth.:} House Science; Senate Commerce\\
+  \textbf{Approp.:} Commerce--Justice--Science%
+};
+
+\node[oversight, right=0.55cm of usda] (ov_usda) {%
+  \textbf{Auth.:} House \& Senate Agriculture\\
+  \textbf{Approp.:} Agriculture--FDA%
+};
+
+\node[oversight, right=0.55cm of ftc] (ov_ftc) {%
+  \textbf{Auth.:} House Energy \& Commerce; Senate Commerce\\
+  \textbf{Approp.:} Financial Services \& Gen.\ Gov't%
+};
+
+\node[oversight, right=0.55cm of ag] (ov_ag) {%
+  \textbf{State authority} (non-federal); coordinated with FTC under Sec.~6(b)(2)--(3).%
+};
+
+\node[oversight, right=0.55cm of boards] (ov_boards) {%
+  \textbf{State jurisdiction}; federal right to a copy applies to covered vendors and labs (Sec.~7(a)).%
+};
+
+% Column 1: Statutory pillars centered vertically on their agency groups
+\path (onc.west) ++(-0.70cm,0) coordinate (px);
+\path ($(onc.north)!0.5!(usda.south)$) coordinate (p1y);
+\path ($(ftc.north)!0.5!(ag.south)$) coordinate (p2y);
+
+\node[pillar, anchor=east] (p1) at (px |- p1y) {%
+  \textbf{1. Standards \& Rulemaking}\\
+  \scriptsize Sec.~4; Sec.~3(5)(C)%
+};
+
+\node[pillar, anchor=east] (p2) at (px |- p2y) {%
+  \textbf{2. Enforcement \& Anti-Blocking}\\
+  \scriptsize Sec.~5; Sec.~6%
+};
+
+\node[pillar, anchor=east] (p3) at (px |- boards) {%
+  \textbf{3. State Law Preservation}\\
+  \scriptsize Sec.~4(b)(3); Sec.~7(a)%
+};
+
+% Root node and column headers
+\path (p1.west |- onc.north) ++(-0.40cm, 0.45cm) coordinate (rootpos);
+\node[root, anchor=south west] (root) at (rootpos) {Vet CHART Act (Draft 5)};
+
+\node[colhdr, anchor=west] at (onc.west |- root) {Agency / Body \& Statutory Role};
+\node[colhdr, anchor=west] at (ov_onc.west |- root) {Typical Congressional Oversight};
+
+% Tree spine from root to pillars
+\path (root.south west) ++(0.15cm,0) coordinate (trunk);
+\draw[tree] (trunk) -- (trunk |- p3.west);
+\draw[link] (trunk |- p1.west) -- (p1.west);
+\draw[link] (trunk |- p2.west) -- (p2.west);
+\draw[link] (trunk |- p3.west) -- (p3.west);
+
+% Orthogonal branches from pillars to agencies
+\path (p1.east) ++(0.35cm,0) coordinate (b1);
+\draw[tree] (p1.east) -- (b1);
+\draw[tree] (b1 |- onc.west) -- (b1 |- usda.west);
+\draw[link] (b1 |- onc.west) -- (onc.west);
+\draw[link] (b1 |- nist.west) -- (nist.west);
+\draw[link] (b1 |- usda.west) -- (usda.west);
+
+\path (p2.east) ++(0.35cm,0) coordinate (b2);
+\draw[tree] (p2.east) -- (b2);
+\draw[tree] (b2 |- ftc.west) -- (b2 |- ag.west);
+\draw[link] (b2 |- ftc.west) -- (ftc.west);
+\draw[link] (b2 |- ag.west) -- (ag.west);
+
+\draw[link] (p3.east) -- (boards.west);
+
+% Agency-to-oversight links
+\foreach \a/\o in {onc/ov_onc, nist/ov_nist, usda/ov_usda, ftc/ov_ftc, ag/ov_ag, boards/ov_boards} {
+  \draw[link] (\a.east) -- (\o.west);
+}
+
+% Direct FTC <-> State AG coordination link
+\draw[densely dashed, black!50, {Stealth[length=3.5pt]}-{Stealth[length=3.5pt]}]
+  (ftc.south) -- (ag.north);
+
+\end{tikzpicture}
+\caption{Institutional architecture of the Vet CHART Act (Discussion Draft~5), showing executive and state roles alongside typical congressional authorizing (\emph{Auth.}) and appropriations (\emph{Approp.}) oversight for each named federal agency. Committee listings reflect agency jurisdiction and do not imply formal bill referral. HELP: Health, Education, Labor, and Pensions; VCPR: veterinarian-client-patient relationship.}
+\label{fig:governance}
+\end{figure}
+
 \section{Policy merits and matters for consultation}
 The legislation could improve continuity of care, consumer access, and competition, and reduce manual transcription. Reusing federal agencies and existing standards may limit administrative cost; it does not eliminate costs of rulemaking, testing, technical implementation, or enforcement. No Congressional Budget Office estimate or quantified savings analysis has been obtained. Bipartisan appeal and industry support are possible, not established.
 
@@ -76,6 +228,7 @@ Before introduction, consultation should address the following questions:
 \item \textbf{Technical feasibility.} Pilot species-specific reference ranges, source units, corrections, owner and animal matching (including owner claims without contact data), and document attachments using both hosted and locally installed products. Review terminology licensing.
 \item \textbf{Implementation and costs.} Estimate agency and industry expenditures and test whether the 24-month rulemaking schedule is realistic.
 \end{itemize}
+
 \section{Status and next steps}
 This is a discussion proposal, not an introduced bill or legal opinion. The accompanying seven-section draft is intended for review by veterinary stakeholders, interoperability engineers, privacy specialists, and congressional legislative counsel. The proposed 120th Congress header anticipates a possible 2027 introduction; no sponsor, bill number, or committee referral is claimed. Counsel should review statutory authority, jurisdiction, remedies, preemption, and the eventual introduction format. Energy and Commerce and Agriculture are plausible House committees to consult, but formal referral is determined under House procedures.
 \end{document}
