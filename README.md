@@ -34,7 +34,7 @@ See [CHANGELOG.md](CHANGELOG.md) for changes by draft, referee recommendations, 
 
 | Document | Editable source | Description |
 | --- | --- | --- |
-| Legislative concept memorandum | [vet-chart-memo.tex](vet-chart-memo.tex) | Policy rationale, section-by-section outline, references, and questions for reviewers |
+| Legislative concept memorandum | [vet-chart-memo.tex](vet-chart-memo.tex) | Policy rationale, section-by-section outline, a diagram of institutional roles, references, and questions for reviewers |
 | Proposed federal legislation | [vet-chart-bill.tex](vet-chart-bill.tex) | Seven-section discussion draft in legislative form |
 | Revision history | [CHANGELOG.md](CHANGELOG.md) | Draft history and referee responses |
 
@@ -42,7 +42,7 @@ The LaTeX sources are the authoritative editable versions. PDFs can be generated
 
 ## Build the documents
 
-Use a reasonably current TeX Live or MacTeX installation with the New TX (`newtx`), babel, geometry, microtype, enumitem, and hyperref packages installed. The documents use American English, 12-point Times-compatible New TX text, and US letter paper.
+Use a reasonably current TeX Live or MacTeX installation with the New TX (`newtx`), babel, geometry, microtype, enumitem, TikZ (`pgf`), and hyperref packages installed. The documents use American English, 12-point Times-compatible New TX text, and US letter paper.
 
 ```sh
 pdflatex -interaction=nonstopmode -halt-on-error vet-chart-memo.tex

@@ -25,6 +25,8 @@ Response to Claude's referee report on Draft 4, which examined the expanded FTC 
 
 Other changes: the laboratory matching fallback no longer appears in section 5(a)(5); section 7(b)(7) covers conforming intermediaries and section 5(f)(6); section 6(a) is renumbered, so the limited rulemaking paragraph is now section 6(a)(5). The memorandum and README are conformed to the bill.
 
+Later addition to Draft 5: the memorandum gains Figure 1, a diagram of the institutional roles under the Act (standards bodies, enforcers, State licensing boards, and the congressional committees that typically oversee each federal agency). It is placed at the end of the section-by-section outline and conformed to the Draft 5 bill text. The memorandum now needs TikZ to build.
+
 Policy decisions for review. These are new choices made in this draft, not settled conclusions:
 
 - Binding State, local, and public-university practices at all, and excluding federal and Tribal practices.
